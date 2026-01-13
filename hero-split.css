@@ -1,0 +1,307 @@
+/* --- NEW HERO SPLIT LAYOUT STYLES (PREMIUM POLISH) --- */
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes zoomIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.hero-split-container {
+    display: flex;
+    height: 100vh;
+    width: 100%;
+    position: relative;
+    z-index: 10;
+    overflow: hidden;
+    /* Ensure animations don't scroll */
+}
+
+.hero-content-side {
+    width: 60%;
+    padding: 100px 80px 40px 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: linear-gradient(135deg, #FFFFFF 0%, #F8FAFC 100%);
+    position: relative;
+    z-index: 20;
+    direction: rtl;
+}
+
+.hero-visual-side {
+    width: 40%;
+    background-color: #0A192F;
+    background-image: url('imgs/image copy.png');
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    animation: zoomIn 1.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.hero-visual-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, rgba(0, 0, 0, 0.5), transparent);
+}
+
+/* Header */
+.hero-header-split {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    animation: fadeInUp 0.8s ease-out;
+}
+
+.hero-logos-container {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.hero-logo-img {
+    height: 70px;
+    width: auto;
+    object-fit: contain;
+    transition: transform 0.3s;
+}
+
+.hero-logo-img:hover {
+    transform: scale(1.05);
+}
+
+.hero-logo-divider {
+    font-size: 2.5rem;
+    color: #CBD5E1;
+    font-weight: 300;
+}
+
+/* Main Content */
+.hero-text-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex: 1;
+}
+
+.hero-main-title {
+    font-size: 4.5rem;
+    font-weight: 900;
+    color: #1F2937;
+    margin-bottom: 25px;
+    line-height: 1.1;
+    text-shadow: none;
+    animation: fadeInUp 0.8s ease-out 0.2s backwards;
+}
+
+.hero-course-goal {
+    font-size: 1.5rem;
+    color: #4B5563;
+    line-height: 1.7;
+    max-width: 90%;
+    animation: fadeInUp 0.8s ease-out 0.4s backwards;
+}
+
+.goal-label {
+    display: block;
+    font-weight: 900;
+    background: linear-gradient(90deg, #1B4D3E, #10B981);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 10px;
+}
+
+/* Footer */
+.hero-footer-split {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 30px;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+    animation: fadeInUp 0.8s ease-out 0.6s backwards;
+}
+
+.hero-store-badges {
+    display: flex;
+    gap: 15px;
+}
+
+.hero-store-icon {
+    height: 38px;
+    cursor: pointer;
+    opacity: 0.8;
+    transition: all 0.3s;
+    border-radius: 5px;
+}
+
+.hero-store-icon:hover {
+    opacity: 1;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.hero-social-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 15px;
+}
+
+.hero-social-icons {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.hero-social-icons .icon {
+    width: 40px;
+    height: 40px;
+    background: #F3F4F6;
+    border-radius: 50%;
+    color: #333;
+    text-decoration: none;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+}
+
+.hero-social-icons .cb-icon {
+    font-size: 0.9rem;
+    font-weight: 700;
+    font-family: sans-serif;
+}
+
+.hero-social-icons .icon:hover {
+    transform: translateY(-3px);
+    background: #E5E7EB;
+}
+
+/* Specific Social Brand Colors on Hover */
+.hero-social-icons .icon:hover .fa-instagram {
+    color: #E1306C;
+}
+
+.hero-social-icons .icon:hover .fa-snapchat {
+    color: #FFFC00;
+    text-shadow: 0 0 2px rgba(0, 0, 0, 0.5);
+}
+
+/* Yellow needs shadow for visibility on white */
+.hero-social-icons .icon:hover .fa-x-twitter {
+    color: #000000;
+}
+
+.hero-social-icons .icon:hover .fa-facebook {
+    color: #1877F2;
+}
+
+.hero-website {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-weight: 700;
+    color: #1F2937;
+    text-decoration: none;
+    position: relative;
+    transition: color 0.3s;
+    font-size: 0.9rem;
+    margin-right: 5px;
+}
+
+.hero-website::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -2px;
+    left: 0;
+    background-color: #10B981;
+    transition: width 0.3s;
+}
+
+.hero-website:hover {
+    color: #10B981;
+}
+
+.hero-website:hover::after {
+    width: 100%;
+}
+
+@media (max-width: 1024px) {
+    .hero-split-container {
+        flex-direction: column-reverse !important;
+        height: auto !important;
+        min-height: 100vh !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow-x: hidden !important;
+    }
+
+    .hero-content-side,
+    .hero-visual-side {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        height: auto !important;
+        min-height: 50vh !important;
+    }
+
+    .hero-content-side {
+        padding: 60px 20px !important;
+        text-align: center !important;
+        align-items: center !important;
+        background: white !important;
+    }
+
+    .hero-header-split {
+        width: 100% !important;
+        justify-content: center !important;
+        margin-bottom: 40px !important;
+    }
+
+    .hero-main-title {
+        font-size: 2.2rem !important;
+        line-height: 1.2 !important;
+        width: 100% !important;
+    }
+
+    .hero-course-goal {
+        font-size: 1.1rem !important;
+        max-width: 100% !important;
+        padding: 0 10px !important;
+    }
+
+    .hero-footer-split {
+        flex-direction: column !important;
+        align-items: center !important;
+        width: 100% !important;
+        gap: 30px !important;
+        margin-top: 30px !important;
+    }
+
+    .hero-logos-container {
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+    }
+}

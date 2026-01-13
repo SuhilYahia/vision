@@ -1,0 +1,226 @@
+:root {
+    --primary-blue: #0A192F;
+    --secondary-green: #1B4D3E;
+    --text-dark: #1F2937;
+    --text-gray: #4B5563;
+}
+
+@font-face {
+    font-family: 'Almarai';
+    src: url('Almarai/Almarai-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Almarai';
+    src: url('Almarai/Almarai-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Almarai';
+    src: url('Almarai/Almarai-ExtraBold.ttf') format('truetype');
+    font-weight: 900;
+    font-style: normal;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Almarai', sans-serif;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    height: 100vh;
+    background: white;
+}
+
+.split-container {
+    display: flex;
+    height: 100vh;
+    width: 100%;
+}
+
+/* Right Side Styling (Content) */
+.content-side {
+    width: 55%;
+    padding: 60px 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: white;
+    direction: rtl;
+    position: relative;
+    z-index: 10;
+}
+
+.page-header {
+    display: flex;
+    justify-content: flex-end;
+    /* Logos on Left (End in RTL) .. Wait, looking at image, logos are top LEFT of the white area. In RTL, Left is End. So flex-end matches Left. */
+    align-items: center;
+}
+
+.logos-container {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo-img {
+    height: 70px;
+    /* Slightly larger as per mockup */
+    width: auto;
+    object-fit: contain;
+}
+
+.divider {
+    font-size: 2.5rem;
+    color: #CBD5E1;
+    font-weight: 300;
+}
+
+.main-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex: 1;
+    padding-right: 0;
+}
+
+.main-title {
+    font-size: 4rem;
+    font-weight: 900;
+    color: #000;
+    margin-bottom: 30px;
+    line-height: 1.2;
+}
+
+.course-goal {
+    font-size: 1.4rem;
+    color: var(--text-gray);
+    line-height: 1.6;
+    max-width: 90%;
+}
+
+.goal-label {
+    font-weight: 900;
+    color: var(--text-dark);
+}
+
+.page-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-top: 20px;
+    border-top: 1px solid transparent;
+    /* Keeps layout stable */
+}
+
+.store-badges {
+    display: flex;
+    gap: 15px;
+}
+
+.store-icon {
+    height: 35px;
+    cursor: pointer;
+    opacity: 0.8;
+    transition: opacity 0.3s;
+}
+
+.store-icon:hover {
+    opacity: 1;
+}
+
+.social-icons {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.social-icons .icon {
+    font-size: 1.5rem;
+    color: #94A3B8;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.social-icons .icon:hover {
+    color: #000;
+}
+
+.website {
+    font-family: sans-serif;
+    font-weight: 600;
+    color: #000;
+    margin-right: 15px;
+    text-decoration: none;
+}
+
+/* Left Side Styling (Visual) */
+.visual-side {
+    width: 45%;
+    background-color: #0A192F;
+    /* Placeholder luxury office background */
+    background-image: url('https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1000');
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+.visual-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, rgba(0, 0, 0, 0.4), transparent);
+}
+
+@media (max-width: 1024px) {
+    .main-title {
+        font-size: 3rem;
+    }
+
+    .content-side {
+        padding: 40px;
+    }
+}
+
+@media (max-width: 768px) {
+    .split-container {
+        flex-direction: column-reverse;
+        /* Image on top, content bottom on mobile */
+    }
+
+    .content-side,
+    .visual-side {
+        width: 100%;
+        height: 50vh;
+    }
+
+    .content-side {
+        padding: 30px;
+        align-items: center;
+        text-align: center;
+    }
+
+    .page-header {
+        justify-content: center;
+    }
+
+    .page-footer {
+        flex-direction: column;
+        gap: 20px;
+        align-items: center;
+        width: 100%;
+    }
+
+    .store-badges {
+        margin-bottom: 10px;
+    }
+}
